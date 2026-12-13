@@ -1,52 +1,25 @@
-The build of CERNLIB-2006 x86_64 on Mac OSX Lion and MacPorts Tools
-===================================================================
+The build of CERNLIB on macOS
+=============================
 
+Since 2022 CERNLIB have been revitalized. See arXiv:2303.07506
+(https://arxiv.org/abs/2303.07506), and the build system has been
+modernized.
 
-You can download the binaries as follow:
+After installed the following packages with Homebrew,
 
-wget -N http://www.webalice.it/angelo.graziosi/macosx/cernlib/cernlib.sh
+brew install gcc
+brew install cmake
+brew install gnu-sed
+brew install openmotif
+brew install libxaw
 
-wget -N http://www.webalice.it/angelo.graziosi/macosx/cernlib/cernlib.tar.xz
-wget -N http://www.webalice.it/angelo.graziosi/macosx/cernlib/cernbin.tar.xz
-wget -N http://www.webalice.it/angelo.graziosi/macosx/cernlib/cerninc.tar.xz
-wget -N http://www.webalice.it/angelo.graziosi/macosx/cernlib/cernglib.tar.xz
-wget -N http://www.webalice.it/angelo.graziosi/macosx/cernlib/cerngeant.tar.xz
-wget -N http://www.webalice.it/angelo.graziosi/macosx/cernlib/cernmclibs.tar.xz
+I can build CERNLIB on macOS Tahoe+ with
 
+CC=gcc-16 CXX=g++-16 FC=gfortran-16 ~/build-macos-cernlib.zsh 2026.11.01.1
 
-(I have splitted a single tarball for disk quota reasons.)
-
-
-To install (as administrator or using 'sudo'):
-
-   mkdir -p /usr/local/cernlib
-
-   tar -xvof cernlib.tar.xz -C /usr/local/cernlib
-   tar -xvof cernbin.tar.xz -C /usr/local/cernlib
-   tar -xvof cerninc.tar.xz -C /usr/local/cernlib
-   tar -xvof cernglib.tar.xz -C /usr/local/cernlib
-   tar -xvof cerngeant.tar.xz -C /usr/local/cernlib
-   tar -xvof cernmclibs.tar.xz -C /usr/local/cernlib
-
-   chmod +x cernlib.sh
-
-   . ./cernlib.sh
-
-You can source this script also in .bashrc...
-
-The build has been done using MacPorts Tools like GCC-4.5.3,
-OpenMotif, gnutar etc...
-
-
-Using GAMMA functions with GNU Fortran
---------------------------------------
-
-If one wants to use the Cernlib implementation of GAMMAs, one has to
-declare them EXTERNAL. This could be needed if the bug described here
-
-  http://sources.redhat.com/bugzilla/show_bug.cgi?id=5159
-
-is still alive...
+(the version depend on epoch). You will find the build script
+here. Maybe you will have to install other needed packages with
+Homebrew (atool and so on).
 
 DISCLAIMER:
 
@@ -59,4 +32,3 @@ DISCLAIMER:
 
    THIS INCLUDES BUT IS NOT LIMITED TO WARRANTIES OF MERCHANTABILITY OR
    FITNESS FOR A PARTICULAR PURPOSE.
-
